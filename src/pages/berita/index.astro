@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ARTICLES } from '../../data/articles';
+---
+
+<BaseLayout
+  title="Berita – Gudang Industri"
+  description="Gudang Industri bergerak di bidang pembangunan gudang, gudang industri, dan merobohkan gedung."
+  canonicalPath="/berita/"
+>
+  <section class="bg-warm-stone border-b border-outline-light py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-3">
+      <span class="text-xs font-medium text-brand-blue uppercase tracking-widest">Berita</span>
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink-charcoal">Berita</h1>
+    </div>
+  </section>
+
+  <section class="bg-surface-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {ARTICLES.map((post) => (
+        <article class="bg-warm-stone border border-outline-light flex flex-col justify-between">
+          <div>
+            <a href={post.path} class="block overflow-hidden bg-warm-stone-border">
+              <Image
+                src={post.image}
+                alt={post.title}
+                widths={[480, 768]}
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                class="w-full aspect-[16/10] object-cover block"
+              />
+            </a>
+            <div class="p-6 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between text-xs text-warm-gray-muted">
+                <span class="font-medium text-brand-blue uppercase tracking-wider">{post.categoryLabel}</span>
+                <span>{post.publishedAt}</span>
+              </div>
+              <h2 class="text-xl font-medium text-ink-charcoal">
+                <a href={post.path} class="hover:text-brand-blue transition-colors">{post.title}</a>
+              </h2>
+              <p class="text-sm leading-relaxed text-warm-gray-muted line-clamp-3">{post.excerpt}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a
+              href={post.path}
+              class="inline-flex items-center gap-1 text-xs font-medium text-brand-blue uppercase tracking-wider hover:text-brand-blue-dark transition-colors"
+            >
+              <span>READ MORE</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

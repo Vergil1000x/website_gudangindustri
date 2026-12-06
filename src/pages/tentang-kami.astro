@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import bannerImg from '../assets/images/banner-atas-gudang.jpg';
+---
+
+<BaseLayout
+  title="Tentang Kami  Gudang Industri"
+  description="Profil Gudang Industri Gudang Industri adalah usaha yang bergerak di bidang bangun gudang, gudang industri, dan merobohkan gedung. Perusahaan berlokasi..."
+  canonicalPath="/tentang-kami/"
+>
+  <section class="bg-warm-stone border-b border-outline-light py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 flex flex-col gap-4">
+        <span class="text-xs font-medium text-brand-blue uppercase tracking-widest">Tentang Kami</span>
+        <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink-charcoal">Profil Gudang Industri</h1>
+        <p class="text-base sm:text-lg leading-relaxed text-warm-gray-muted">
+          Gudang Industri adalah usaha yang bergerak di bidang bangun gudang, gudang industri, dan merobohkan gedung. Perusahaan berlokasi di Jln. Gatot Subroto 46, Ungaran, Semarang, Jawa Tengah 50517.
+        </p>
+      </div>
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden bg-warm-stone-border">
+          <Image
+            src={bannerImg}
+            alt="Profil Gudang Industri"
+            widths={[640, 1024]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            class="w-full aspect-[16/10] object-cover block"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-6 flex flex-col gap-8">
+        <div>
+          <h2 class="text-2xl font-medium text-ink-charcoal mb-4">Bidang Usaha</h2>
+          <p class="text-base text-warm-gray-muted mb-4">
+            Gudang Industri menangani kebutuhan bangunan pada tiga bidang utama:
+          </p>
+          <ul class="flex flex-col gap-4 border-l-2 border-brand-blue pl-5">
+            <li>
+              <strong class="text-ink-charcoal block">Bangun gudang</strong>
+              <span class="text-sm text-warm-gray-muted">untuk kebutuhan ruang penyimpanan dan aktivitas usaha.</span>
+            </li>
+            <li>
+              <strong class="text-ink-charcoal block">Gudang industri</strong>
+              <span class="text-sm text-warm-gray-muted">untuk mendukung kegiatan operasional industri.</span>
+            </li>
+            <li>
+              <strong class="text-ink-charcoal block">Merobohkan gedung</strong>
+              <span class="text-sm text-warm-gray-muted">untuk pembongkaran bangunan lama sebelum lahan dimanfaatkan kembali.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 flex flex-col gap-8">
+        <div>
+          <h2 class="text-2xl font-medium text-ink-charcoal mb-3">Fokus Layanan</h2>
+          <p class="text-base leading-relaxed text-warm-gray-muted">
+            Bangun gudang, gudang industri, dan merobohkan gedung memiliki kebutuhan pekerjaan yang berbeda. Gudang Industri berfokus pada bidang tersebut agar kebutuhan ruang dapat dibahas sesuai tujuan penggunaannya. Calon pelanggan dapat menyampaikan kebutuhan bangunan, jenis proyek, dan lokasi pekerjaan untuk mendapatkan pembahasan lebih lanjut bersama Gudang Industri.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-medium text-ink-charcoal mb-3">Lokasi</h2>
+          <p class="text-base leading-relaxed text-warm-gray-muted mb-6">
+            Gudang Industri berada di Ungaran, Kabupaten Semarang, Jawa Tengah. Lokasi ini menjadi alamat perusahaan untuk kebutuhan komunikasi terkait layanan bangun gudang, gudang industri, dan merobohkan gedung.
+          </p>
+          <a
+            href={SITE.whatsappDefaultUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 bg-brand-blue text-white px-6 py-3 rounded-xs text-sm font-medium uppercase tracking-wider hover:bg-brand-blue-dark transition-colors"
+          >
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+            <span>Hubungi Kami</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

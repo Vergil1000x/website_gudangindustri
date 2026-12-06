@@ -1,0 +1,81 @@
+---
+import { SITE, SOCIAL_LINKS } from '../data/site';
+---
+
+<footer class="bg-dark-surface text-white pt-16 pb-24 border-t border-dark-outline">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-dark-outline">
+      <div class="md:col-span-5 flex flex-col gap-4">
+        <h3 class="text-lg font-medium uppercase tracking-wider text-white">{SITE.name}</h3>
+        <p class="text-sm leading-relaxed text-dark-muted max-w-md">
+          {SITE.name} bergerak di bidang pembangunan gudang, gudang industri, dan merobohkan gedung.
+        </p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          {SOCIAL_LINKS.map((s) => (
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener"
+              aria-label={s.label}
+              class="w-9 h-9 bg-brand-blue text-white flex items-center justify-center rounded-xs text-xs font-medium hover:bg-brand-blue-dark transition-colors"
+            >
+              {s.short}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="md:col-span-4 flex flex-col gap-4">
+        <h3 class="text-lg font-medium uppercase tracking-wider text-white">Kontak</h3>
+        <ul class="flex flex-col gap-3 text-sm text-dark-muted">
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-lg text-dark-accent shrink-0" aria-hidden="true">location_on</span>
+            <span>{SITE.addressFull}</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-lg text-dark-accent shrink-0" aria-hidden="true">chat</span>
+            <a href={SITE.whatsappDirectUrl} target="_blank" rel="noopener" class="hover:text-white transition-colors tabular-nums">
+              WhatsApp {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-lg text-dark-accent shrink-0" aria-hidden="true">mail</span>
+            <a href={`mailto:${SITE.email}`} class="hover:text-white transition-colors">
+              {SITE.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col gap-4">
+        <h3 class="text-lg font-medium uppercase tracking-wider text-white">Navigasi</h3>
+        <ul class="flex flex-col gap-2 text-sm text-dark-muted">
+          <li><a href="/tentang-kami/" class="hover:text-white transition-colors">Tentang Kami</a></li>
+          <li><a href="/layanan/" class="hover:text-white transition-colors">Layanan</a></li>
+          <li><a href="/galeri/" class="hover:text-white transition-colors">Galeri</a></li>
+          <li><a href="/berita/" class="hover:text-white transition-colors">Berita</a></li>
+          <li><a href="/hubungi-kami/" class="hover:text-white transition-colors">Hubungi Kami</a></li>
+          <li><a href="/kebijakan-privasi/" class="hover:text-white transition-colors">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dark-muted">
+      <p>{SITE.copyright}</p>
+      <a href="#" class="uppercase tracking-wider hover:text-white transition-colors">Kembali ke Atas</a>
+    </div>
+  </div>
+</footer>
+
+<div class="fixed bottom-6 right-6 z-50">
+  <a
+    href={SITE.whatsappDefaultUrl}
+    target="_blank"
+    rel="noopener"
+    aria-label="Hubungi Kami via WhatsApp"
+    class="inline-flex items-center gap-2 bg-brand-blue text-white px-5 py-3 rounded-xs text-sm font-medium uppercase tracking-wider border border-white hover:bg-brand-blue-dark transition-colors"
+  >
+    <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+    <span class="hidden sm:inline">Hubungi Kami</span>
+  </a>
+</div>

@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ARTICLES, type ArticleItem } from '../../data/articles';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return ARTICLES.map((article) => ({
+    params: { category: article.category, slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: ArticleItem;
+}
+
+const { article } = Astro.props;
+---
+
+<BaseLayout
+  title={article.seoTitle}
+  description={article.description}
+  canonicalPath={article.path}
+>
+  <section class="bg-warm-stone border-b border-outline-light py-14 lg:py-20">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 flex flex-col gap-4">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-widest">
+        <span class="text-brand-blue">{article.categoryLabel}</span>
+        <span class="text-warm-gray-muted">·</span>
+        <span class="text-warm-gray-muted">{article.publishedAt}</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink-charcoal">
+        {article.title}
+      </h1>
+    </div>
+  </section>
+
+  <article class="bg-surface-white py-14 lg:py-20">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 flex flex-col gap-10">
+      <div class="overflow-hidden bg-warm-stone">
+        <Image
+          src={article.image}
+          alt={article.title}
+          widths={[640, 1024]}
+          sizes="(max-width: 1024px) 100vw, 896px"
+          class="w-full aspect-[16/10] object-cover block"
+        />
+      </div>
+
+      <div class="flex flex-col gap-8">
+        {article.sections.map((sec) => (
+          <section class="flex flex-col gap-3">
+            {sec.heading && (
+              <h2 class="text-2xl font-medium text-ink-charcoal pt-2">{sec.heading}</h2>
+            )}
+            {sec.paragraphs.map((para) => (
+              <p class="text-base sm:text-lg leading-relaxed text-warm-gray-muted">{para}</p>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <div class="bg-warm-stone border border-outline-light p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-4">
+        <p class="text-sm text-ink-charcoal">
+          Butuh konsultasi terkait <strong>{article.categoryLabel}</strong>? Hubungi {SITE.name}.
+        </p>
+        <a
+          href={SITE.whatsappDefaultUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center justify-center gap-2 bg-brand-blue text-white px-5 py-3 rounded-xs text-xs font-medium uppercase tracking-wider hover:bg-brand-blue-dark transition-colors shrink-0"
+        >
+          <span class="material-symbols-outlined text-base" aria-hidden="true">chat</span>
+          <span>Hubungi Kami</span>
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

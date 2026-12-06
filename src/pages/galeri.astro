@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GALLERY_ITEMS } from '../data/gallery';
+---
+
+<BaseLayout
+  title="Galeri – Gudang Industri"
+  description="Galeri Gudang Industri Galeri menampilkan dokumentasi yang berkaitan dengan bidang usaha Gudang Industri, meliputi pembangunan gudang, gudang industri, dan merobohkan..."
+  canonicalPath="/galeri/"
+>
+  <section class="bg-warm-stone border-b border-outline-light py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-4">
+      <span class="text-xs font-medium text-brand-blue uppercase tracking-widest">Galeri</span>
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink-charcoal">Galeri Gudang Industri</h1>
+      <p class="text-base sm:text-lg leading-relaxed text-warm-gray-muted">
+        Galeri menampilkan dokumentasi yang berkaitan dengan bidang usaha Gudang Industri, meliputi pembangunan gudang, gudang industri, dan merobohkan gedung. Setiap foto memberikan gambaran mengenai jenis bangunan dan aktivitas yang sesuai dengan layanan perusahaan.
+      </p>
+      <p class="text-sm text-warm-gray-muted">
+        Jelajahi galeri untuk melihat materi visual Gudang Industri.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {GALLERY_ITEMS.map((item) => (
+          <figure class="bg-warm-stone border border-outline-light flex flex-col">
+            <div class="overflow-hidden bg-warm-stone-border">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[480, 768]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                class="w-full aspect-[4/3] object-cover block"
+              />
+            </div>
+            <figcaption class="p-4 text-sm text-ink-charcoal">{item.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

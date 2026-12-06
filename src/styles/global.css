@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #0A598A;
+  --color-brand-blue-dark: #003353;
+  --color-brand-blue-tint: #E8F2FF;
+
+  --color-surface-white: #FFFFFF;
+  --color-warm-stone: #F6F0E8;
+  --color-warm-stone-border: #E8E2DA;
+  --color-warm-gray-muted: #615E58;
+  --color-outline-light: #CBC6BF;
+
+  --color-ink-charcoal: #1D1B17;
+  --color-ink-black: #000000;
+  --color-dark-surface: #111111;
+  --color-dark-card: #1D1B17;
+  --color-dark-outline: #494641;
+  --color-dark-muted: #CBC6BF;
+  --color-dark-accent: #75B0E6;
+
+  --font-display: "Poppins", sans-serif;
+  --font-headline: "Poppins", sans-serif;
+  --font-title: "Poppins", sans-serif;
+  --font-label: "Poppins", sans-serif;
+  --font-body: "PT Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface-white);
+    color: var(--color-ink-charcoal);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

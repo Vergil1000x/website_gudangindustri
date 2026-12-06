@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SERVICES, type ServiceItem } from '../../data/services';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+---
+
+<BaseLayout
+  title={service.seoTitle}
+  description={service.description}
+  canonicalPath={`/layanan/${service.slug}/`}
+>
+  <section class="bg-warm-stone border-b border-outline-light py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 flex flex-col items-start gap-4">
+        <span class="text-xs font-medium text-brand-blue uppercase tracking-widest">{service.code}</span>
+        <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink-charcoal">{service.title}</h1>
+        <p class="text-base sm:text-lg leading-relaxed text-warm-gray-muted">{service.detailParagraph}</p>
+        <div class="pt-2">
+          <a
+            href={`https://wa.me/${SITE.whatsappNumber}?text=${service.waText}`}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 bg-brand-blue text-white px-6 py-3.5 rounded-xs text-sm font-medium uppercase tracking-wider hover:bg-brand-blue-dark transition-colors"
+          >
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+            <span>Konsultasi via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden bg-warm-stone-border">
+          <Image
+            src={service.image}
+            alt={service.title}
+            widths={[600, 960]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            class="w-full aspect-[4/3] object-cover block"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-7">
+        <h2 class="text-2xl font-medium text-ink-charcoal mb-6">{service.scopeTitle}</h2>
+        <ul class="flex flex-col gap-3">
+          {service.scopeItems.map((item) => (
+            <li class="flex items-start gap-3 p-4 bg-warm-stone border border-outline-light">
+              <span class="material-symbols-outlined text-brand-blue text-xl shrink-0" aria-hidden="true">check_box</span>
+              <span class="text-base text-ink-charcoal">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-warm-stone border border-outline-light p-8 flex flex-col gap-4">
+          <span class="text-xs font-medium text-brand-blue uppercase tracking-widest">Diskusi Proyek</span>
+          <p class="text-base leading-relaxed text-warm-gray-muted">{service.ctaPrompt}</p>
+          <a
+            href={`https://wa.me/${SITE.whatsappNumber}?text=${service.waText}`}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2 bg-brand-blue text-white px-5 py-3 rounded-xs text-sm font-medium uppercase tracking-wider hover:bg-brand-blue-dark transition-colors mt-2"
+          >
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+            <span>Konsultasi via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

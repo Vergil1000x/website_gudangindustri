@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/images/logo.png';
+import { NAV_ITEMS, SITE } from '../data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+---
+
+<div class="bg-warm-stone border-b border-outline-light">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-2 flex flex-wrap items-center justify-between gap-4 text-xs text-warm-gray-muted">
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-base text-brand-blue" aria-hidden="true">location_on</span>
+        <span>{SITE.addressShort}</span>
+      </div>
+      <a href={SITE.phoneHref} class="flex items-center gap-1.5 hover:text-brand-blue transition-colors">
+        <span class="material-symbols-outlined text-base text-brand-blue" aria-hidden="true">call</span>
+        <span class="tabular-nums">{SITE.phoneDisplay}</span>
+      </a>
+    </div>
+    <a href={`mailto:${SITE.email}`} class="flex items-center gap-1.5 hover:text-brand-blue transition-colors">
+      <span class="material-symbols-outlined text-base text-brand-blue" aria-hidden="true">mail</span>
+      <span>{SITE.email}</span>
+    </a>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 bg-surface-white border-b border-outline-light">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+      <Image
+        src={logoImg}
+        alt={SITE.name}
+        width={44}
+        height={44}
+        class="h-11 w-auto object-contain"
+      />
+      <div class="flex flex-col">
+        <span class="font-semibold text-lg leading-tight text-ink-charcoal tracking-tight">{SITE.name}</span>
+        <span class="text-[11px] font-medium text-warm-gray-muted uppercase tracking-widest">{SITE.areaBadge}</span>
+      </div>
+    </a>
+
+    <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-7">
+      {NAV_ITEMS.map((item) =>
+        'children' in item ? (
+          <div class="relative group">
+            <a
+              href={item.href}
+              class:list={[
+                'inline-flex items-center gap-1 text-sm font-medium py-1 transition-colors',
+                isActive(item.href) ? 'text-brand-blue border-b-2 border-brand-blue' : 'text-ink-charcoal hover:text-brand-blue',
+              ]}
+            >
+              <span>{item.label}</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 focus-within:visible focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-1 w-56 z-50">
+              <div class="bg-surface-white border border-outline-light py-2">
+                {item.children.map((child) => (
+                  <a
+                    href={child.href}
+                    class="block px-4 py-2 text-sm text-ink-charcoal hover:bg-warm-stone hover:text-brand-blue transition-colors"
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a
+            href={item.href}
+            class:list={[
+              'text-sm font-medium py-1 transition-colors',
+              isActive(item.href) ? 'text-brand-blue border-b-2 border-brand-blue' : 'text-ink-charcoal hover:text-brand-blue',
+            ]}
+          >
+            {item.label}
+          </a>
+        )
+      )}
+    </nav>
+
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      class="md:hidden inline-flex items-center justify-center w-11 h-11 border border-outline-light text-ink-charcoal hover:border-brand-blue hover:text-brand-blue transition-colors"
+    >
+      <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
+    </button>
+  </div>
+
+  <div id="mobile-nav" class="hidden md:hidden bg-surface-white border-t border-outline-light px-6 py-6">
+    <nav aria-label="Navigasi Mobile" class="flex flex-col gap-4">
+      {NAV_ITEMS.map((item) => (
+        <div>
+          <a
+            href={item.href}
+            class:list={['text-sm font-medium', isActive(item.href) ? 'text-brand-blue' : 'text-ink-charcoal']}
+          >
+            {item.label}
+          </a>
+          {'children' in item && (
+            <div class="mt-2 ml-3 pl-3 border-l border-outline-light flex flex-col gap-2">
+              {item.children.map((child) => (
+                <a href={child.href} class="text-sm text-warm-gray-muted hover:text-brand-blue">
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('mobile-menu-btn');
+    const nav = document.getElementById('mobile-nav');
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const nextHidden = !nav.classList.contains('hidden');
+        nav.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!nextHidden));
+      });
+    }
+  })();
+</script>

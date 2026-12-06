@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Kebijakan Privasi – Gudang Industri"
+  description="Halaman kebijakan privasi."
+  canonicalPath="/kebijakan-privasi/"
+>
+  <section class="bg-warm-stone border-b border-outline-light py-14 lg:py-20">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 flex flex-col gap-3">
+      <span class="text-xs font-medium text-brand-blue uppercase tracking-widest">Kebijakan Privasi</span>
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink-charcoal">Kebijakan Privasi</h1>
+    </div>
+  </section>
+
+  <section class="bg-surface-white py-16 lg:py-24">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 flex flex-col gap-4">
+      <p class="text-base leading-relaxed text-warm-gray-muted">Halaman kebijakan privasi.</p>
+      <p class="text-base leading-relaxed text-warm-gray-muted">
+        Untuk pertanyaan terkait informasi kontak dan komunikasi layanan {SITE.name}, Anda dapat menghubungi kami melalui email{' '}
+        <a href={`mailto:${SITE.email}`} class="text-brand-blue underline">{SITE.email}</a> atau WhatsApp{' '}
+        <a href={SITE.whatsappDirectUrl} target="_blank" rel="noopener" class="text-brand-blue underline">
+          {SITE.phoneDisplay}
+        </a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

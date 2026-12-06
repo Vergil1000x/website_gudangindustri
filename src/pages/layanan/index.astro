@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SERVICES } from '../../data/services';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title="Layanan - Gudang Industri"
+  description="Gudang Industri melayani pembangunan gudang, gudang industri, dan merobohkan gedung. Pilih layanan di bawah ini untuk melihat lingkup pekerjaannya."
+  canonicalPath="/layanan/"
+>
+  <section class="bg-warm-stone border-b border-outline-light py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 max-w-3xl flex flex-col gap-4">
+      <span class="text-xs font-medium text-brand-blue uppercase tracking-widest">Layanan</span>
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink-charcoal">Layanan</h1>
+      <p class="text-base sm:text-lg leading-relaxed text-warm-gray-muted">
+        Gudang Industri melayani pembangunan gudang, gudang industri, dan merobohkan gedung. Pilih layanan di bawah ini untuk melihat lingkup pekerjaannya.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
+      {SERVICES.map((service) => (
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-b border-outline-light pb-14 last:border-b-0 last:pb-0">
+          <div class="lg:col-span-6 overflow-hidden bg-warm-stone">
+            <a href={`/layanan/${service.slug}/`} class="block">
+              <Image
+                src={service.image}
+                alt={service.title}
+                widths={[500, 900]}
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                class="w-full aspect-[4/3] object-cover block"
+              />
+            </a>
+          </div>
+          <div class="lg:col-span-6 flex flex-col items-start gap-4">
+            <span class="text-xs font-medium text-brand-blue uppercase tracking-widest">{service.code}</span>
+            <h2 class="text-2xl sm:text-3xl font-medium text-ink-charcoal">{service.title}</h2>
+            <p class="text-base leading-relaxed text-warm-gray-muted">{service.detailParagraph}</p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href={`/layanan/${service.slug}/`}
+                class="inline-flex items-center justify-center bg-brand-blue text-white px-5 py-3 rounded-xs text-xs font-medium uppercase tracking-wider hover:bg-brand-blue-dark transition-colors"
+              >
+                Selengkapnya
+              </a>
+              <a
+                href={`https://wa.me/${SITE.whatsappNumber}?text=${service.waText}`}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center justify-center border border-ink-charcoal text-ink-charcoal px-5 py-3 rounded-xs text-xs font-medium uppercase tracking-wider hover:bg-ink-charcoal hover:text-white transition-colors"
+              >
+                Konsultasi via WhatsApp
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
